@@ -51,8 +51,8 @@ flutter doctor
 
 ### 2. Ambil project dari GitHub
 ```bash
-git clone https://github.com/naylafarhani01-blip/uts_mobile.git
-cd uts_mobile
+git clone https://github.com/naylafarhani01-blip/uas_mobile.git
+cd uas_mobile
 ```
 
 
