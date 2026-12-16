@@ -28,12 +28,16 @@ lib/
 │   └── meal.dart              # Class model (JSON -> objek Dart)
 ├── services/
 │   └── api_service.dart       # Permintaan HTTP ke API
+|   └── favorite_service.dart
 ├── pages/
 │   ├── home_page.dart         # Halaman Home
 │   ├── search_page.dart       # Halaman Pencarian
 │   └── detail_page.dart       # Halaman Detail
+|   └── favorite_page.dart
+|   └── video_page.dart
 └── widgets/
     └── meal_card.dart         # Kartu resep (dipakai ulang)
+    └── app_drawer.dart
 ```
 
 ## Langkah Menjalankan Aplikasi
