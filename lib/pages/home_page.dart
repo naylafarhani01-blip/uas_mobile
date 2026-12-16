@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../constants.dart';
 import '../models/meal.dart';
 import '../services/api_service.dart';
+import '../widgets/app_drawer.dart';
 import '../widgets/meal_card.dart';
 import 'detail_page.dart';
 import 'search_page.dart';
@@ -28,6 +29,8 @@ class _HomePageState extends State<HomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      // Sidebar (isinya ada di lib/widgets/app_drawer.dart)
+      drawer: const AppDrawer(currentPage: 'home'),
       body: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -43,7 +46,14 @@ class _HomePageState extends State<HomePage> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Icon(Icons.menu, color: Colors.white),
+                  // Ikon garis tiga: membuka sidebar
+                  // Builder dipakai supaya Scaffold.of menemukan drawer
+                  Builder(
+                    builder: (context) => GestureDetector(
+                      onTap: () => Scaffold.of(context).openDrawer(),
+                      child: const Icon(Icons.menu, color: Colors.white),
+                    ),
+                  ),
                   const SizedBox(height: 24),
                   const Text('Hello!!',
                       style: TextStyle(

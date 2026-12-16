@@ -8,6 +8,7 @@ class Meal {
   final String instructions;
   final List<String> ingredients; // nama bahan
   final List<String> measures; // takaran bahan
+  final String youtube; // link video YouTube (bisa kosong)
 
   Meal({
     required this.id,
@@ -18,6 +19,7 @@ class Meal {
     required this.instructions,
     required this.ingredients,
     required this.measures,
+    required this.youtube,
   });
 
   factory Meal.fromJson(Map<String, dynamic> json) {
@@ -43,6 +45,7 @@ class Meal {
       instructions: json['strInstructions'] ?? '',
       ingredients: bahan,
       measures: takaran,
+      youtube: json['strYoutube'] ?? '',
     );
   }
 }

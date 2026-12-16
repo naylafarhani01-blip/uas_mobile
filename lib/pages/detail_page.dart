@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import '../constants.dart';
 import '../models/meal.dart';
+import '../services/favorite_service.dart';
+import 'video_page.dart';
 
 // Halaman detail menerima objek Meal dari halaman sebelumnya,
 // jadi tidak perlu request API lagi.
@@ -44,6 +46,38 @@ class DetailPage extends StatelessWidget {
                     child: IconButton(
                       icon: const Icon(Icons.arrow_back, color: Colors.black),
                       onPressed: () => Navigator.pop(context),
+                    ),
+                  ),
+                ),
+                // Tombol favorit: ikon berubah otomatis saat ditekan
+                Positioned(
+                  top: 40,
+                  right: 16,
+                  child: CircleAvatar(
+                    backgroundColor: Colors.white,
+                    child: ValueListenableBuilder<List<Meal>>(
+                      valueListenable: FavoriteService.favorites,
+                      builder: (context, favorites, child) {
+                        final isFav = FavoriteService.isFavorite(meal.id);
+                        return IconButton(
+                          icon: Icon(
+                            isFav ? Icons.favorite : Icons.favorite_border,
+                            color: isFav ? Colors.red : Colors.black,
+                          ),
+                          onPressed: () {
+                            FavoriteService.toggle(meal);
+                            ScaffoldMessenger.of(context).hideCurrentSnackBar();
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                content: Text(isFav
+                                    ? 'Dihapus dari favorit'
+                                    : 'Ditambahkan ke favorit'),
+                                duration: const Duration(seconds: 1),
+                              ),
+                            );
+                          },
+                        );
+                      },
                     ),
                   ),
                 ),
@@ -158,6 +192,36 @@ class DetailPage extends StatelessWidget {
                             ),
                           ],
                         ),
+                      ),
+                    const SizedBox(height: 10),
+
+                    // Tombol video tutorial (di bawah langkah-langkah)
+                    if (meal.youtube.isNotEmpty)
+                      SizedBox(
+                        width: double.infinity,
+                        child: ElevatedButton.icon(
+                          onPressed: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                  builder: (_) => VideoPage(meal: meal)),
+                            );
+                          },
+                          icon: const Icon(Icons.play_circle_fill),
+                          label: const Text('Tonton Video Tutorial'),
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: hijau,
+                            foregroundColor: Colors.white,
+                            padding: const EdgeInsets.symmetric(vertical: 14),
+                            shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(30)),
+                          ),
+                        ),
+                      )
+                    else
+                      const Center(
+                        child: Text('Video tutorial belum tersedia',
+                            style: TextStyle(color: Colors.grey)),
                       ),
                   ],
                 ),
